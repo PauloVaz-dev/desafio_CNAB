@@ -1,0 +1,914 @@
+[
+  {
+    "order": 1,
+    "companyName": "NTT BRASIL COMERCIO E SERVICOS DE TECNOL",
+    "address": {
+      "street": "AVENIDA DOUTOR CHUCRI ZAIDAN, 1240 ANDAR",
+      "neighborhood": "VILA SAO FRANCI",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "04711-130"
+    },
+    "positions": {
+      "companyName": {
+        "line": 4,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 4,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 4,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 4,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 4,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 4,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 3,
+      "Q": 4,
+      "R": 5
+    }
+  },
+  {
+    "order": 2,
+    "companyName": "NTT BRASIL COMERCIO E SERVICOS DE TECNOL",
+    "address": {
+      "street": "AVENIDA DOUTOR CHUCRI ZAIDAN, 1240 ANDAR",
+      "neighborhood": "VILA SAO FRANCI",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "04711-130"
+    },
+    "positions": {
+      "companyName": {
+        "line": 7,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 7,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 7,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 7,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 7,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 7,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 6,
+      "Q": 7,
+      "R": 8
+    }
+  },
+  {
+    "order": 3,
+    "companyName": "CAIXA SEGURADORA SA",
+    "address": {
+      "street": "QD SHN 1 BLOCO E LT 0 ASA NORTE, SN ED S",
+      "neighborhood": "ASA NORTE",
+      "city": "BRASILIA",
+      "state": "DF",
+      "cep": "70701-050"
+    },
+    "positions": {
+      "companyName": {
+        "line": 10,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 10,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 10,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 10,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 10,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 10,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 9,
+      "Q": 10,
+      "R": 11
+    }
+  },
+  {
+    "order": 4,
+    "companyName": "REDECARD SA",
+    "address": {
+      "street": "AVENIDA DO ESTADO, 5533 2 ANDAR - GERENC",
+      "neighborhood": "MOOCA",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "03105-003"
+    },
+    "positions": {
+      "companyName": {
+        "line": 13,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 13,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 13,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 13,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 13,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 13,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 12,
+      "Q": 13,
+      "R": 14
+    }
+  },
+  {
+    "order": 5,
+    "companyName": "REDECARD SA",
+    "address": {
+      "street": "AVENIDA DO ESTADO, 5533 2 ANDAR - GERENC",
+      "neighborhood": "MOOCA",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "03105-003"
+    },
+    "positions": {
+      "companyName": {
+        "line": 16,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 16,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 16,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 16,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 16,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 16,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 15,
+      "Q": 16,
+      "R": 17
+    }
+  },
+  {
+    "order": 6,
+    "companyName": "REDECARD SA",
+    "address": {
+      "street": "AVENIDA DO ESTADO, 5533 2 ANDAR - GERENC",
+      "neighborhood": "MOOCA",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "03105-003"
+    },
+    "positions": {
+      "companyName": {
+        "line": 19,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 19,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 19,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 19,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 19,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 19,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 18,
+      "Q": 19,
+      "R": 20
+    }
+  },
+  {
+    "order": 7,
+    "companyName": "REDECARD SA",
+    "address": {
+      "street": "AVENIDA DO ESTADO, 5533 2 ANDAR - GERENC",
+      "neighborhood": "MOOCA",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "03105-003"
+    },
+    "positions": {
+      "companyName": {
+        "line": 22,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 22,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 22,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 22,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 22,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 22,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 21,
+      "Q": 22,
+      "R": 23
+    }
+  },
+  {
+    "order": 8,
+    "companyName": "REDECARD SA",
+    "address": {
+      "street": "AVENIDA DO ESTADO, 5533 2 ANDAR - GERENC",
+      "neighborhood": "MOOCA",
+      "city": "SAO PAULO",
+      "state": "SP",
+      "cep": "03105-003"
+    },
+    "positions": {
+      "companyName": {
+        "line": 25,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 25,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 25,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 25,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 25,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 25,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 24,
+      "Q": 25,
+      "R": 26
+    }
+  },
+  {
+    "order": 9,
+    "companyName": "DIMED SA DISTRIBUIDORA DE MEDICAMENTOS",
+    "address": {
+      "street": "RUA ENG AFONSO CAVALCANTI, 100",
+      "neighborhood": "BELA VISTA",
+      "city": "PORTO ALEGRE",
+      "state": "RS",
+      "cep": "90440-110"
+    },
+    "positions": {
+      "companyName": {
+        "line": 28,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 28,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 28,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 28,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 28,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 28,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 27,
+      "Q": 28,
+      "R": 29
+    }
+  },
+  {
+    "order": 10,
+    "companyName": "ARAUCO DO BRASIL SA",
+    "address": {
+      "street": "AV IGUACU, 2820",
+      "neighborhood": "AGUA VERDE",
+      "city": "CURITIBA",
+      "state": "PR",
+      "cep": "80240-031"
+    },
+    "positions": {
+      "companyName": {
+        "line": 31,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 31,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 31,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 31,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 31,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 31,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 30,
+      "Q": 31,
+      "R": 32
+    }
+  },
+  {
+    "order": 11,
+    "companyName": "ARAUCO DO BRASIL SA",
+    "address": {
+      "street": "AV IGUACU, 2820",
+      "neighborhood": "AGUA VERDE",
+      "city": "CURITIBA",
+      "state": "PR",
+      "cep": "80240-031"
+    },
+    "positions": {
+      "companyName": {
+        "line": 34,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 34,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 34,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 34,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 34,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 34,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 33,
+      "Q": 34,
+      "R": 35
+    }
+  },
+  {
+    "order": 12,
+    "companyName": "ELECTROLUX DO BRASIL SA",
+    "address": {
+      "street": "RUA MIN GABRIEL PASSOS, 360",
+      "neighborhood": "GUABIROTUBA",
+      "city": "CURITIBA",
+      "state": "PR",
+      "cep": "81520-900"
+    },
+    "positions": {
+      "companyName": {
+        "line": 37,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 37,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 37,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 37,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 37,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 37,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 36,
+      "Q": 37,
+      "R": 38
+    }
+  },
+  {
+    "order": 13,
+    "companyName": "FURUKAWA ELECTRIC LATAM SA",
+    "address": {
+      "street": "RUA HASDRUBAL BELLEGARD, 820 N/A",
+      "neighborhood": "CIDADE INDUSTRI",
+      "city": "CURITIBA",
+      "state": "PR",
+      "cep": "82590-100"
+    },
+    "positions": {
+      "companyName": {
+        "line": 40,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 40,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 40,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 40,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 40,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 40,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 39,
+      "Q": 40,
+      "R": 41
+    }
+  },
+  {
+    "order": 14,
+    "companyName": "ADENTRO DATA CENTER SOLUTIONS LTDA",
+    "address": {
+      "street": "RUA R ENG AFONSO CAVALCANTI, 100",
+      "neighborhood": "",
+      "city": "PORTO ALEGRE",
+      "state": "RS",
+      "cep": "00000-000"
+    },
+    "positions": {
+      "companyName": {
+        "line": 43,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 43,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 43,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 43,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 43,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 43,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 42,
+      "Q": 43,
+      "R": 44
+    }
+  },
+  {
+    "order": 15,
+    "companyName": "COOPERATIVA CENTRAL DE COOPERATIVAS UNIM",
+    "address": {
+      "street": "RUA BAGE, 300",
+      "neighborhood": "NITEROI",
+      "city": "CANOAS",
+      "state": "RS",
+      "cep": "92120-190"
+    },
+    "positions": {
+      "companyName": {
+        "line": 46,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 46,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 46,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 46,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 46,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 46,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 45,
+      "Q": 46,
+      "R": 47
+    }
+  },
+  {
+    "order": 16,
+    "companyName": "HORFRAN COMERCIAL ELETRO MOVEIS LTDA",
+    "address": {
+      "street": "AV ANITA GARIBALDI, 1593 NA",
+      "neighborhood": "AHU",
+      "city": "CURITIBA",
+      "state": "PR",
+      "cep": "82200-530"
+    },
+    "positions": {
+      "companyName": {
+        "line": 49,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 49,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 49,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 49,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 49,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 49,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 48,
+      "Q": 49,
+      "R": 50
+    }
+  },
+  {
+    "order": 17,
+    "companyName": "FOURBANK TECNOLOGIA E EXPERTISE PARA O S",
+    "address": {
+      "street": "R DOM PEDRO II, 1220",
+      "neighborhood": "SAO JOAO",
+      "city": "PORTO ALEGRE",
+      "state": "RS",
+      "cep": "90550-141"
+    },
+    "positions": {
+      "companyName": {
+        "line": 52,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 52,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 52,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 52,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 52,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 52,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 51,
+      "Q": 52,
+      "R": 53
+    }
+  },
+  {
+    "order": 18,
+    "companyName": "SLC AGRICOLA SA",
+    "address": {
+      "street": "RUA BERNARDO PIRES, 128",
+      "neighborhood": "SANTANA",
+      "city": "PORTO ALEGRE",
+      "state": "RS",
+      "cep": "90620-010"
+    },
+    "positions": {
+      "companyName": {
+        "line": 55,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 55,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 55,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 55,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 55,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 55,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 54,
+      "Q": 55,
+      "R": 56
+    }
+  },
+  {
+    "order": 19,
+    "companyName": "ZENVIA MOBILE SERVICOS DIGITAIS AS",
+    "address": {
+      "street": "AVENIDA CARLOS GOMES, 300 7  ANDAR",
+      "neighborhood": "AUXILIADORA",
+      "city": "PORTO ALEGRE",
+      "state": "RS",
+      "cep": "90480-000"
+    },
+    "positions": {
+      "companyName": {
+        "line": 58,
+        "start": 34,
+        "end": 73
+      },
+      "address": {
+        "line": 58,
+        "start": 74,
+        "end": 113
+      },
+      "neighborhood": {
+        "line": 58,
+        "start": 114,
+        "end": 128
+      },
+      "cep": {
+        "line": 58,
+        "start": 129,
+        "end": 136
+      },
+      "city": {
+        "line": 58,
+        "start": 137,
+        "end": 151
+      },
+      "state": {
+        "line": 58,
+        "start": 152,
+        "end": 153
+      }
+    },
+    "segments": {
+      "P": 57,
+      "Q": 58,
+      "R": 59
+    }
+  }
+]
