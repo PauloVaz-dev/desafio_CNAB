@@ -23,6 +23,9 @@ const SEGMENT_Q_LAYOUT = {
   state: { start: 152, end: 153 },
 };
 
+const VALID_SEGMENTS = ['P', 'Q', 'R'];
+const VALID_SEGMENT_SET = new Set(VALID_SEGMENTS);
+
 const cli = yargs(hideBin(process.argv))
   .scriptName('cnabRows.js')
   .usage('Uso: $0 [opções]')
@@ -45,6 +48,18 @@ const cli = yargs(hideBin(process.argv))
     type: 'boolean',
     describe: 'Exporta os dados para um arquivo JSON',
     default: false,
+  })
+  .option('uf', {
+    type: 'string',
+    describe: 'Filtra os registros pelo UF (segmento Q).',
+  })
+  .option('cep', {
+    type: 'string',
+    describe: 'Filtra os registros pelo CEP (segmento Q).',
+  })
+  .option('segments', {
+    type: 'string',
+    describe: 'Lista de segmentos obrigatórios (ex.: "P,R").',
   })
   .option('out', {
     type: 'string',
@@ -76,6 +91,10 @@ function createField(line, start, end) {
     end,
     value: sliceByPosition(line, start, end).trim(),
   };
+}
+
+function normalizeCepDigits(value) {
+  return value.replace(/\D/g, '');
 }
 
 function formatCep(prefix, suffix) {
@@ -178,6 +197,84 @@ function companyFieldFromRecord(record) {
   return record.segments?.Q?.fields?.companyName;
 }
 
+function normalizeFilters(input = {}) {
+  const normalized = {};
+
+  if (input.uf && String(input.uf).trim()) {
+    normalized.uf = String(input.uf).trim().toUpperCase();
+  }
+
+  if (input.cep && String(input.cep).trim()) {
+    const sanitizedCep = normalizeCepDigits(String(input.cep));
+    if (!sanitizedCep) {
+      throw new Error('Informe um CEP contendo dígitos.');
+    }
+    normalized.cep = sanitizedCep;
+  }
+
+  if (input.segments) {
+    const segmentsArray = Array.isArray(input.segments)
+      ? input.segments
+      : String(input.segments).split(',');
+
+    const cleanedSegments = Array.from(
+      new Set(
+        segmentsArray
+          .flatMap((segment) => String(segment).split(','))
+          .map((segment) => segment.trim())
+          .filter(Boolean)
+          .map((segment) => segment.toUpperCase()),
+      ),
+    );
+
+    if (!cleanedSegments.every((segment) => VALID_SEGMENT_SET.has(segment))) {
+      throw new Error('Segmento inválido em "segments". Utilize apenas P, Q ou R.');
+    }
+
+    if (cleanedSegments.length) {
+      normalized.segments = cleanedSegments;
+    }
+  }
+
+  return normalized;
+}
+
+function filterRecords(records, filters = {}) {
+  const { uf, cep, segments } = filters;
+
+  if (!uf && !cep && !segments?.length) {
+    return records;
+  }
+
+  return records.filter((record) => {
+    const qSegment = record.segments?.Q;
+
+    if (uf) {
+      const stateValue = qSegment?.fields?.state?.value?.toUpperCase();
+      if (!stateValue || stateValue !== uf) {
+        return false;
+      }
+    }
+
+    if (cep) {
+      const cepValue = qSegment?.fields?.cep?.value;
+      const sanitizedRecordCep = cepValue ? normalizeCepDigits(cepValue) : '';
+      if (!sanitizedRecordCep || sanitizedRecordCep !== cep) {
+        return false;
+      }
+    }
+
+    if (segments?.length) {
+      const hasAllSegments = segments.every((segment) => record.segments?.[segment]);
+      if (!hasAllSegments) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+}
+
 function highlightFragment(text, startIndex, length) {
   const endIndex = startIndex + length;
   return (
@@ -187,9 +284,10 @@ function highlightFragment(text, startIndex, length) {
   );
 }
 
-function handleSegmentSearch(records, segment) {
+function handleSegmentSearch(records, segment, filters = {}) {
   const normalizedSegment = segment.toUpperCase();
-  const matches = records.filter((record) => record.segments[normalizedSegment]);
+  const filteredRecords = filterRecords(records, filters);
+  const matches = filteredRecords.filter((record) => record.segments[normalizedSegment]);
 
   if (!matches.length) {
     console.log(chalk.yellow(`Nenhum registro para o segmento ${normalizedSegment}.`));
@@ -212,11 +310,13 @@ function handleSegmentSearch(records, segment) {
   });
 }
 
-function handleNameSearch(records, query) {
+function handleNameSearch(records, query, filters = {}) {
   const normalizedQuery = query.trim().toUpperCase();
   const results = [];
 
-  records.forEach((record) => {
+  const filteredRecords = filterRecords(records, filters);
+
+  filteredRecords.forEach((record) => {
     const companyField = companyFieldFromRecord(record);
     if (!companyField) {
       return;
@@ -259,8 +359,10 @@ function handleNameSearch(records, query) {
   });
 }
 
-function buildJsonPayload(records) {
-  return records
+function buildJsonPayload(records, filters = {}) {
+  const filteredRecords = filterRecords(records, filters);
+
+  return filteredRecords
     .filter((record) => record.segments.Q)
     .map((record, index) => {
       const qSegment = record.segments.Q;
@@ -293,6 +395,19 @@ function buildJsonPayload(records) {
 
 async function run() {
   const argv = cli.parse();
+  let filters;
+
+  try {
+    filters = normalizeFilters({
+      uf: argv.uf,
+      cep: argv.cep,
+      segments: argv.segments,
+    });
+  } catch (error) {
+    console.error(chalk.red(error.message));
+    process.exit(1);
+    return;
+  }
 
   const filePath = argv.file ? path.resolve(argv.file) : DEFAULT_FILE;
   if (!argv.file) {
@@ -310,16 +425,16 @@ async function run() {
   const cnab = parseCnab(content);
 
   if (argv.segment) {
-    handleSegmentSearch(cnab.records, argv.segment);
+    handleSegmentSearch(cnab.records, argv.segment, filters);
   }
 
   if (argv.name) {
-    handleNameSearch(cnab.records, argv.name);
+    handleNameSearch(cnab.records, argv.name, filters);
   }
 
   if (argv.json) {
     const outputPath = argv.out ? path.resolve(argv.out) : DEFAULT_JSON_OUTPUT;
-    const payload = buildJsonPayload(cnab.records);
+    const payload = buildJsonPayload(cnab.records, filters);
 
     if (!payload.length) {
       console.log(chalk.yellow('Nenhum dado disponível para exportar.'));
@@ -343,9 +458,12 @@ if (isCliExecution) {
 
 export {
   SEGMENT_Q_LAYOUT,
+  VALID_SEGMENTS,
   sliceByPosition,
   formatCep,
   parseSegment,
   parseCnab,
   buildJsonPayload,
+  normalizeFilters,
+  filterRecords,
 };

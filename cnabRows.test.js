@@ -4,7 +4,12 @@ import { readFile } from 'fs/promises';
 
 import { describe, it, expect } from 'vitest';
 
-import { parseCnab, buildJsonPayload } from './cnabRows.js';
+import {
+  parseCnab,
+  buildJsonPayload,
+  filterRecords,
+  normalizeFilters,
+} from './cnabRows.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -71,5 +76,66 @@ describe('buildJsonPayload', () => {
       Q: 4,
       R: 5,
     });
+  });
+
+  it('aplica filtros antes de exportar', async () => {
+    const content = await loadSampleCnab();
+    const { records } = parseCnab(content);
+    const filters = normalizeFilters({ uf: 'SP' });
+    const payload = buildJsonPayload(records, filters);
+
+    expect(payload).toHaveLength(7);
+    expect(payload.every((entry) => entry.address.state === 'SP')).toBe(true);
+  });
+});
+
+describe('filterRecords', () => {
+  it('filtra por UF corretamente', async () => {
+    const content = await loadSampleCnab();
+    const { records } = parseCnab(content);
+    const filtered = filterRecords(records, normalizeFilters({ uf: 'PR' }));
+
+    expect(filtered).toHaveLength(5);
+    expect(filtered.every((record) => record.segments.Q.fields.state.value === 'PR')).toBe(true);
+  });
+
+  it('filtra por CEP normalizado', async () => {
+    const content = await loadSampleCnab();
+    const { records } = parseCnab(content);
+    const filtered = filterRecords(records, normalizeFilters({ cep: '04711-130' }));
+
+    expect(filtered).toHaveLength(2);
+    expect(
+      filtered.every(
+        (record) => record.segments.Q.fields.cep.value.replace(/\D/g, '') === '04711130',
+      ),
+    ).toBe(true);
+  });
+
+  it('filtra pela presença de segmentos obrigatórios', async () => {
+    const content = await loadSampleCnab();
+    const { records } = parseCnab(content);
+
+    const recordsWithoutR = records.map((record, index) => {
+      if (index === 0) {
+        return {
+          ...record,
+          segments: {
+            ...record.segments,
+            R: undefined,
+          },
+        };
+      }
+      return record;
+    });
+
+    const filtered = filterRecords(recordsWithoutR, normalizeFilters({ segments: 'R' }));
+
+    expect(filtered).toHaveLength(records.length - 1);
+    expect(filtered.every((record) => record.segments.R)).toBe(true);
+  });
+
+  it('falha ao normalizar segmentos inválidos', () => {
+    expect(() => normalizeFilters({ segments: 'X' })).toThrow();
   });
 });
